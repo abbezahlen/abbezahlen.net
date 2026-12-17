@@ -2,22 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 
-type HanamiLive = {
-  minecraft: {
-    online: boolean;
-    playersOnline: number | null;
-    playersMax: number | null;
-  };
-  discord: {
-    online: number | null;
-    members: number | null;
-  };
-};
-
 export default function MinecraftTimeline() {
   const rootRef = useRef<HTMLDivElement>(null);
   const [revealed, setRevealed] = useState(false);
-  const [live, setLive] = useState<HanamiLive | null>(null);
 
   useEffect(() => {
     const el = rootRef.current;
@@ -43,53 +30,11 @@ export default function MinecraftTimeline() {
     return () => observer.disconnect();
   }, []);
 
-  useEffect(() => {
-    let active = true;
-
-    const loadStatus = async () => {
-      try {
-        const res = await fetch("/api/hanami");
-        if (!res.ok) return;
-        const data: HanamiLive = await res.json();
-        if (active) setLive(data);
-      } catch {
-        // Ignore transient network errors
-      }
-    };
-
-    loadStatus();
-    const timer = setInterval(loadStatus, 60_000);
-    return () => {
-      active = false;
-      clearInterval(timer);
-    };
-  }, []);
-
-  const mcOnline = live?.minecraft.online ?? false;
-  const mcPlayersText =
-    live === null
-      ? "Status wird geladen…"
-      : mcOnline && live.minecraft.playersOnline !== null
-        ? live.minecraft.playersMax !== null
-          ? `${live.minecraft.playersOnline} / ${live.minecraft.playersMax} Spieler online`
-          : `${live.minecraft.playersOnline} Spieler online`
-        : "Aktuell offline";
-
-  const discordCountText =
-    live === null
-      ? "Status wird geladen…"
-      : live.discord.online !== null && live.discord.members !== null
-        ? `${live.discord.online} online · ${live.discord.members} Mitglieder`
-        : live.discord.members !== null
-          ? `${live.discord.members} Mitglieder`
-          : "Community beitreten";
-
   return (
     <div
       ref={rootRef}
       className={`mc-timeline ${revealed ? "is-revealed" : ""}`}
     >
-      {/* Schritt 1: cavefight.de */}
       <article className="mc-node mc-node-left mc-step-1">
         <div className="mc-node-content">
           <div className="mc-node-head">
@@ -118,7 +63,6 @@ export default function MinecraftTimeline() {
         </div>
       </article>
 
-      {/* Animierter Pfeil 1: Links -> Rechts */}
       <div className="mc-connector mc-connector-1" aria-hidden="true">
         <svg viewBox="0 0 260 76" fill="none" className="mc-arrow-svg mc-arrow-desktop">
           <defs>
@@ -163,7 +107,6 @@ export default function MinecraftTimeline() {
         </svg>
       </div>
 
-      {/* Schritt 2: cavefight.de V2 (animiert rot durchgestrichen) */}
       <article className="mc-node mc-node-right mc-step-2">
         <div className="mc-node-content">
           <div className="mc-node-head">
@@ -186,7 +129,6 @@ export default function MinecraftTimeline() {
         </div>
       </article>
 
-      {/* Animierter Pfeil 2: Rechts -> Links/Mitte */}
       <div className="mc-connector mc-connector-2" aria-hidden="true">
         <svg viewBox="0 0 260 76" fill="none" className="mc-arrow-svg mc-arrow-desktop">
           <defs>
@@ -245,22 +187,22 @@ export default function MinecraftTimeline() {
             Mein aktuelles Minecraft Projekt. Noch nicht öffentlich.
           </p>
 
-          <div className="hanami-live-grid">
-            <div className="hanami-live-card is-static">
-              <span className={`live-dot ${mcOnline ? "is-online" : ""}`} aria-hidden="true" />
-              <span className="hanami-live-info">
+          <div className="mc-live-grid">
+            <div className="mc-live-card">
+              <span className="live-dot" aria-hidden="true" />
+              <span className="mc-live-info">
                 <strong>???</strong>
-                <span>{mcPlayersText}</span>
+                <span>Noch nicht veröffentlicht</span>
               </span>
             </div>
 
-            <div className="hanami-live-card is-static">
+            <div className="mc-live-card">
               <span className="discord-badge" aria-hidden="true">
                 <i className="fi fi-brands-discord" />
               </span>
-              <span className="hanami-live-info">
+              <span className="mc-live-info">
                 <strong>???</strong>
-                <span>{discordCountText}</span>
+                <span>Discord folgt</span>
               </span>
             </div>
           </div>
