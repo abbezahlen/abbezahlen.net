@@ -76,7 +76,7 @@ export default function Home() {
                 Ich bin <strong>Abbezahlen</strong>. Ich moderiere auf Twitch, entwickle Software und
                 betreibe eigene Minecraft Server. Angefangen hat alles mit{" "}
                 <strong>cavefight.de</strong>, heute arbeite ich an{" "}
-                <strong>HanamiSMP.net</strong> und bin offen für neue Projekte.
+                <strong>???</strong> und bin offen für neue Projekte.
               </p>
             </section>
 
@@ -112,7 +112,7 @@ export default function Home() {
                 <h2 className="section-title">Meine Serverprojekte</h2>
               </div>
               <p className="section-subtitle">
-                Von cavefight.de bis zum aktuellen Projekt HanamiSMP.net.
+                Von cavefight.de bis zum aktuellen Projekt ???.
               </p>
             </div>
 

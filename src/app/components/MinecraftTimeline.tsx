@@ -18,7 +18,6 @@ export default function MinecraftTimeline() {
   const rootRef = useRef<HTMLDivElement>(null);
   const [revealed, setRevealed] = useState(false);
   const [live, setLive] = useState<HanamiLive | null>(null);
-  const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     const el = rootRef.current;
@@ -65,16 +64,6 @@ export default function MinecraftTimeline() {
       clearInterval(timer);
     };
   }, []);
-
-  const copyServerIp = async () => {
-    try {
-      await navigator.clipboard.writeText("hanamismp.net");
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1800);
-    } catch {
-      // Ignore clipboard failure
-    }
-  };
 
   const mcOnline = live?.minecraft.online ?? false;
   const mcPlayersText =
@@ -242,57 +231,38 @@ export default function MinecraftTimeline() {
         </svg>
       </div>
 
-      {/* Schritt 3: HanamiSMP.net */}
       <article className="mc-node mc-node-featured mc-step-3">
         <div className="mc-node-content">
           <div className="mc-node-head">
-            <img
-              className="mc-head-logo mc-head-logo-hanami"
-              src="/hanamismp-logo.jpg"
-              alt="HanamiSMP Logo"
-              loading="lazy"
-            />
+            <span className="mc-mystery-logo" aria-hidden="true">?</span>
             <div className="minecraft-meta">
-              <h3>HanamiSMP.net</h3>
+              <h3>???</h3>
               <span>Aktuellstes Projekt</span>
             </div>
           </div>
 
           <p className="mc-node-desc">
-            Mein aktuelles Minecraft Projekt unter HanamiSMP.net.
+            Mein aktuelles Minecraft Projekt. Noch nicht öffentlich.
           </p>
 
           <div className="hanami-live-grid">
-            <button
-              type="button"
-              className="hanami-live-card"
-              onClick={copyServerIp}
-              aria-label="Server Adresse hanamismp.net kopieren"
-            >
+            <div className="hanami-live-card is-static">
               <span className={`live-dot ${mcOnline ? "is-online" : ""}`} aria-hidden="true" />
               <span className="hanami-live-info">
-                <strong>{copied ? "IP kopiert!" : "hanamismp.net"}</strong>
+                <strong>???</strong>
                 <span>{mcPlayersText}</span>
               </span>
-              <i className="fi fi-rr-copy hanami-live-icon" aria-hidden="true" />
-            </button>
+            </div>
 
-            <a
-              className="hanami-live-card"
-              href="https://discord.gg/hanamismp"
-              target="_blank"
-              rel="noreferrer"
-              aria-label="HanamiSMP Discord beitreten"
-            >
+            <div className="hanami-live-card is-static">
               <span className="discord-badge" aria-hidden="true">
                 <i className="fi fi-brands-discord" />
               </span>
               <span className="hanami-live-info">
-                <strong>discord.gg/hanamismp</strong>
+                <strong>???</strong>
                 <span>{discordCountText}</span>
               </span>
-              <i className="fi fi-rr-arrow-up-right hanami-live-icon" aria-hidden="true" />
-            </a>
+            </div>
           </div>
         </div>
       </article>
